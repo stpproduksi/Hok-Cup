@@ -1,208 +1,161 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lihat EXT / TF</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Roboto+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOK Cup - Katalog Produk</title>
 <style>
-  :root{--bg:#F3F4F6;--card:#FFF;--ink:#14181F;--mute:#5B6472;--line:#E3E6EA;--accent:#1D4E89;--bad:#B91C1C;}
-  *{box-sizing:border-box;}
-  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:18px;}
-  h1{font-size:16px;font-weight:800;margin:0 0 2px;} .sub{font-size:11px;color:var(--mute);margin-bottom:14px;}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;max-width:520px;margin:0 auto 12px;}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .field{margin-bottom:10px;}
-  .field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mute);margin-bottom:4px;}
-  .field input,.field select{width:100%;padding:10px 11px;font-size:14px;border:1px solid var(--line);border-radius:8px;background:#fff;}
-  .btn{width:100%;padding:12px;font-size:14px;font-weight:700;border:none;border-radius:8px;color:#fff;cursor:pointer;background:var(--accent);margin-top:4px;}
-  .btn.wa{background:#25D366;margin-top:10px;}
-  .ringkas{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:6px;}
-  .ringkas .tot{font-family:'Roboto Mono',monospace;font-size:17px;font-weight:700;color:var(--accent);}
-  .op{font-size:12.5px;background:#EEF2F7;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.7;}
-  .uk{font-size:12.5px;color:var(--mute);margin-bottom:10px;line-height:1.7;}
-  .uk b{color:var(--ink);font-family:'Roboto Mono',monospace;}
-  .item{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;}
-  .item .cs{font-family:'Roboto Mono',monospace;font-weight:700;font-size:13.5px;}
-  .item .berat{float:right;font-family:'Roboto Mono',monospace;font-weight:700;}
-  .item .b{color:var(--mute);font-size:11.5px;margin-top:2px;}
-  #msg{font-size:12.5px;text-align:center;min-height:16px;margin:8px 0;}
-  #msg.bad{color:var(--bad);font-weight:700;}
+  *{box-sizing:border-box;font-family:system-ui,Arial}
+  body{margin:0;background:#f4f6fb;padding:16px;padding-bottom:40px}
+  .header{background:#fff;border-radius:18px;padding:14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:14px}
+  .header img{width:100%;max-width:320px;border-radius:12px}
+  .header p{margin:6px 0 0;color:#666;font-size:13px}
+  .card{background:#fff;border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  input,select,button{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15px;margin-top:8px}
+  button{background:#e31e24;color:#fff;border:0;font-weight:700}
+  .filter{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .filter button{width:auto;white-space:nowrap;padding:9px 14px;background:#e8ecf5;color:#333;font-size:13px}
+  .filter button.active{background:#e31e24;color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .item{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .item img{width:100%;height:140px;object-fit:cover;background:#eee;display:block}
+  .item .info{padding:10px}
+  .item b{font-size:15px;display:block;line-height:1.3}
+  .badge{display:inline-block;background:#fff3cd;color:#7a5b00;font-size:11px;padding:3px 8px;border-radius:20px;margin:5px 0}
+  .item span{color:#e31e24;font-weight:700;display:block}
+  .row{display:flex;gap:6px}
+  .edit{background:#ff9500;margin-top:8px;padding:8px;font-size:13px}
+  .del{background:#333;margin-top:8px;padding:8px;font-size:13px}
+  .empty{text-align:center;color:#888;padding:30px 0}
+  @media(max-width:400px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<h1>LIHAT DATA EXT / TF</h1>
-<div class="sub">Pilih sumber, tanggal, dan shift. Semua data pada tanggal itu akan tampil.</div>
+
+<div class="header">
+  <img src="logo.png" alt="HOK Cup Crystal Clear Quality">
+  <p>Katalog Produk - Data tersimpan di aplikasi, tanpa spreadsheet</p>
+</div>
 
 <div class="card">
-  <div class="row2">
-    <div class="field"><label>Sumber Data</label>
-      <select id="fSumber">
-        <option value="ext">EXT (hasil extruder)</option>
-        <option value="tf">TF (sudah naik TF)</option>
-      </select>
-    </div>
-    <div class="field"><label>Tanggal</label><input type="date" id="fTgl"></div>
-  </div>
-  <div class="field"><label>Shift</label>
-    <select id="fShift"><option value="">Semua</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
-  </div>
-  <button class="btn" onclick="cariData()">Tampilkan</button>
-  <div id="msg"></div>
+  <b id="formTitle">Tambah Produk Baru</b>
+  <input id="nama" placeholder="Nama produk, contoh: Cup 22oz Clear">
+  <input id="harga" type="number" placeholder="Harga, contoh: 25000">
+  <select id="kategori">
+    <option value="Cup">Cup</option>
+    <option value="Tutup">Tutup</option>
+    <option value="Sedotan">Sedotan</option>
+    <option value="Lainnya">Lainnya</option>
+  </select>
+  <input id="foto" type="file" accept="image/*">
+  <button id="btnSimpan" onclick="simpanProduk()">+ Simpan Produk</button>
+  <button id="btnBatal" onclick="batalEdit()" style="display:none;background:#888">Batal Edit</button>
 </div>
 
-<div class="card" id="hasilBox" style="display:none">
-  <div class="ringkas"><span id="jml"></span><span class="tot" id="total"></span></div>
-  <div class="op" id="operator"></div>
-  <div class="uk" id="ringkasUk"></div>
-  <div id="list"></div>
-  <button class="btn wa" onclick="shareWa()">Share WA</button>
+<input id="cari" placeholder="🔍 Cari produk..." oninput="tampil()">
+
+<div class="filter">
+  <button class="active" onclick="setKategori('Semua',this)">Semua</button>
+  <button onclick="setKategori('Cup',this)">Cup</button>
+  <button onclick="setKategori('Tutup',this)">Tutup</button>
+  <button onclick="setKategori('Sedotan',this)">Sedotan</button>
+  <button onclick="setKategori('Lainnya',this)">Lainnya</button>
 </div>
+
+<div id="list" class="grid"></div>
+<div id="kosong" class="empty">Belum ada produk. Tambah di atas ya.</div>
 
 <script>
-var WEBAPP_URL='https://script.google.com/macros/s/AKfycbxp5L0rGdC0ki2M18YjNnylr0aAOXDLCzW5k84fJhT7aCkdlFrPeOY2tH0b75MMjDJh/exec';
-var dataHasil=[], totalHasil=0, filterHasil={};
+let produk = JSON.parse(localStorage.getItem('hokcup_produk_v2') || '[]');
+let fotoBase64 = '';
+let editId = null;
+let kategoriAktif = 'Semua';
 
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-function fmt(n){ return Number(n||0).toLocaleString('id-ID',{maximumFractionDigits:2}); }
-function tanggalHariIni(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function setMsg(t,bad){ var m=document.getElementById('msg'); m.textContent=t; m.className=bad?'bad':''; }
+document.getElementById('foto').addEventListener('change', function(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  let reader = new FileReader();
+  reader.onload = function(ev){ fotoBase64 = ev.target.result; };
+  reader.readAsDataURL(file);
+});
 
-function cariData(){
-  var tgl=document.getElementById('fTgl').value;
-  if(!tgl){ setMsg('Tanggal belum dipilih',true); return; }
-  var sumber=document.getElementById('fSumber').value;
-  var aksi = sumber==='tf' ? 'tfFilter' : 'extFilter';
-  var shift=document.getElementById('fShift').value;
-  filterHasil={ tgl:tgl, shift:shift, sumber:sumber };
-  setMsg('Mencari...');
-  var qs='action='+aksi+'&tgl='+encodeURIComponent(tgl)+'&shift='+encodeURIComponent(shift);
-  fetch(WEBAPP_URL+'?'+qs)
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if(!res||!res.ok){ setMsg((res&&res.error)||'Gagal mengambil data',true); document.getElementById('hasilBox').style.display='none'; return; }
-      dataHasil=res.items; totalHasil=res.total;
-      tampilHasil();
-      setMsg(res.items.length?'':'Tidak ada data untuk tanggal dan shift ini.',!res.items.length);
-    })
-    .catch(function(e){ setMsg('Gagal: '+e.message,true); });
+function simpan(){ localStorage.setItem('hokcup_produk_v2', JSON.stringify(produk)); }
+
+function simpanProduk(){
+  let nama = document.getElementById('nama').value.trim();
+  let harga = document.getElementById('harga').value.trim();
+  let kategori = document.getElementById('kategori').value;
+  if(!nama){ alert('Isi nama produk dulu'); return; }
+  if(editId){
+    let p = produk.find(x => x.id === editId);
+    p.nama = nama; p.harga = harga || 0; p.kategori = kategori;
+    if(fotoBase64) p.foto = fotoBase64;
+    editId = null;
+    document.getElementById('formTitle').innerText = 'Tambah Produk Baru';
+    document.getElementById('btnSimpan').innerText = '+ Simpan Produk';
+    document.getElementById('btnBatal').style.display = 'none';
+  } else {
+    produk.unshift({ id: Date.now(), nama, harga: harga || 0, kategori, foto: fotoBase64 || 'logo.png' });
+  }
+  simpan();
+  document.getElementById('nama').value='';
+  document.getElementById('harga').value='';
+  document.getElementById('foto').value='';
+  fotoBase64='';
+  tampil();
 }
-
-// Ringkasan berat per field (ukuran, untukTf, atau ext)
-function ringkas(field){
-  var m={};
-  dataHasil.forEach(function(x){ var k=x[field]||'-'; m[k]=(m[k]||0)+x.berat; });
-  return Object.keys(m).sort().map(function(k){ return {nama:k, total:m[k]}; });
+function batalEdit(){
+  editId = null;
+  document.getElementById('nama').value='';
+  document.getElementById('harga').value='';
+  document.getElementById('foto').value='';
+  document.getElementById('formTitle').innerText = 'Tambah Produk Baru';
+  document.getElementById('btnSimpan').innerText = '+ Simpan Produk';
+  document.getElementById('btnBatal').style.display = 'none';
 }
-
-// Nama operator dari sumber data, tanpa duplikat, dipisah koma
-function daftarNama(field){
-  var seen={}, out=[];
-  dataHasil.forEach(function(x){
-    var k=String(x[field]||'').trim();
-    if(k && !seen[k]){ seen[k]=true; out.push(k); }
-  });
-  return out;
+function editProduk(id){
+  let p = produk.find(x => x.id === id);
+  editId = id;
+  document.getElementById('nama').value = p.nama;
+  document.getElementById('harga').value = p.harga;
+  document.getElementById('kategori').value = p.kategori;
+  document.getElementById('formTitle').innerText = 'Edit Produk: ' + p.nama;
+  document.getElementById('btnSimpan').innerText = 'Simpan Perubahan';
+  document.getElementById('btnBatal').style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
 }
-function namaHtml(field){ var d=daftarNama(field); return d.length ? d.map(esc).join(', ') : '-'; }
-function namaTeks(field){ var d=daftarNama(field); return d.length ? d.join(', ') : '-'; }
-
-function tampilHasil(){
-  document.getElementById('hasilBox').style.display='block';
-  document.getElementById('jml').textContent=dataHasil.length+' carsheet';
-  document.getElementById('total').textContent=fmt(totalHasil)+' kg';
-
-  // Siapa yang bertugas: EXT dari kolom Nama, TF dari kolom Nama Thermo (J)
-  var op = (filterHasil.sumber==='tf')
-    ? '<b>Kepala Regu:</b> '+namaHtml('thermo')
-    : '<b>Kepala Regu:</b> '+namaHtml('nama');
-  document.getElementById('operator').innerHTML=op;
-
-  var uk=ringkas('ukuran'), tf=ringkas('untukTf'), ext=ringkas('ext');
-  document.getElementById('ringkasUk').innerHTML=
-    '<b>Per ukuran</b><br>'+uk.map(function(g){ return esc(g.nama)+': <b>'+fmt(g.total)+' kg</b>'; }).join('<br>')+
-    '<br><br><b>Per TF</b><br>'+tf.map(function(g){ return esc(g.nama)+': <b>'+fmt(g.total)+' kg</b>'; }).join('<br>')+
-    '<br><br><b>Per EXT</b><br>'+ext.map(function(g){ return 'EXT '+esc(g.nama)+': <b>'+fmt(g.total)+' kg</b>'; }).join('<br>');
-
-  var modeTf = (filterHasil.sumber==='tf');
-  var grup={};
-  dataHasil.forEach(function(x){
-    var k = modeTf ? (x.untukTf||'-') : (x.ext||'-');
-    if(!grup[k]) grup[k]={items:[], total:0};
-    grup[k].items.push(x);
-    grup[k].total+=x.berat;
-  });
-
-  var label = modeTf ? 'TF ' : 'EXT ';
-  var html='';
-  Object.keys(grup).sort().forEach(function(k){
-    var g=grup[k];
-    html+='<div class="item" style="padding:0;overflow:hidden">'+
-      '<div style="display:flex;justify-content:space-between;padding:10px 11px;background:#EEF2F7;font-weight:800">'+
-        '<span>'+label+esc(k)+' ('+g.items.length+' carsheet)</span>'+
-        '<span style="font-family:\'Roboto Mono\',monospace">'+fmt(g.total)+' kg</span>'+
-      '</div>';
-    g.items.forEach(function(x){
-      html+='<div style="padding:8px 11px;border-top:1px solid #E3E6EA">'+
-        '<span class="berat">'+fmt(x.berat)+' kg</span>'+
-        '<div class="cs">'+esc(x.carsheet)+'</div>'+
-        '<div class="b">'+esc(x.ukuran)+(modeTf ? ' | EXT '+esc(x.ext) : ' | → '+esc(x.untukTf))+'</div>'+
-        '<div class="b">'+esc(x.tanggalTxt)+' '+esc(x.jam)+' | Shift '+esc(x.shift)+' | '+esc(x.nama)+
-          (x.thermo?' | Thermo '+esc(x.thermo):'')+'</div>'+
-      '</div>';
-    });
-    html+='</div>';
-  });
-  document.getElementById('list').innerHTML=html;
+function hapus(id){
+  if(!confirm('Hapus produk ini?')) return;
+  produk = produk.filter(p => p.id !== id);
+  simpan(); tampil();
 }
-
-function shareWa(){
-  if(!dataHasil.length){ setMsg('Tidak ada data untuk dibagikan',true); return; }
-  var modeTf = (filterHasil.sumber==='tf');
-  var judul  = modeTf ? 'DATA TF' : 'DATA EXT';
-  var label  = modeTf ? 'TF ' : 'EXT ';
-
-  var t = '📋 '+judul+'\n'+
-    'Tanggal: '+dataHasil[0].tanggalTxt+'\n'+
-    'Shift: '+(filterHasil.shift||'Semua')+'\n'+
-    (modeTf
-      ? 'Kepala Regu: '+namaTeks('thermo')+'\n'
-      : 'Kepala Regu: '+namaTeks('nama')+'\n')+
-    '======================\n';
-
-  var grup={};
-  dataHasil.forEach(function(x){
-    var k = modeTf ? (x.untukTf||'-') : (x.ext||'-');
-    if(!grup[k]) grup[k]={items:[], total:0};
-    grup[k].items.push(x);
-    grup[k].total+=x.berat;
-  });
-
-  Object.keys(grup).sort().forEach(function(k){
-    var g=grup[k];
-    t += '\n'+label+k+' ('+g.items.length+' carsheet) = '+fmt(g.total)+' kg\n'+
-         '----------------------\n';
-    g.items.forEach(function(x,i){
-      t += (i+1)+'. '+x.carsheet+' | '+x.ukuran+' | '+fmt(x.berat)+' kg\n'+
-           '    '+x.tanggalTxt+' '+x.jam+' | Shift '+x.shift+' | '+x.nama+'\n'+
-           '    '+(modeTf ? 'EXT '+x.ext : '→ '+x.untukTf)+'\n';
-    });
-  });
-
-  t += '\n======================\n'+
-       'Jumlah carsheet: '+dataHasil.length+'\n'+
-       'Total berat: '+fmt(totalHasil)+' kg\n\n'+
-       'Per ukuran:\n';
-  ringkas('ukuran').forEach(function(g){ t+=g.nama+': '+fmt(g.total)+' kg\n'; });
-  t+='\nPer TF:\n';
-  ringkas('untukTf').forEach(function(g){ t+=g.nama+': '+fmt(g.total)+' kg\n'; });
-  t+='\nPer EXT:\n';
-  ringkas('ext').forEach(function(g){ t+='EXT '+g.nama+': '+fmt(g.total)+' kg\n'; });
-
-  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+function setKategori(k, el){
+  kategoriAktif = k;
+  document.querySelectorAll('.filter button').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  tampil();
 }
-
-document.getElementById('fTgl').value=tanggalHariIni();
+function tampil(){
+  let keyword = document.getElementById('cari').value.toLowerCase();
+  let filtered = produk.filter(p => p.nama.toLowerCase().includes(keyword) && (kategoriAktif === 'Semua' || p.kategori === kategoriAktif));
+  let list = document.getElementById('list');
+  document.getElementById('kosong').style.display = filtered.length ? 'none' : 'block';
+  list.innerHTML = filtered.map(p => `
+    <div class="item">
+      <img src="${p.foto}">
+      <div class="info">
+        <b>${p.nama}</b>
+        <span class="badge">${p.kategori}</span>
+        <span>Rp ${Number(p.harga).toLocaleString('id-ID')}</span>
+        <div class="row">
+          <button class="edit" onclick="editProduk(${p.id})">Edit</button>
+          <button class="del" onclick="hapus(${p.id})">Hapus</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+tampil();
 </script>
 </body>
 </html>
