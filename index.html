@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<link rel="icon" href="logo-favicon.png">
-<link rel="apple-touch-icon" href="logo-192.png">
-<link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HOK Cup - Katalog Produk</title>
+<link rel="icon" href="logo-favicon.png?v=2">
+<link rel="apple-touch-icon" href="logo-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e31e24">
 <style>
   *{box-sizing:border-box;font-family:system-ui,Arial}
   body{margin:0;background:#f4f6fb;padding:16px;padding-bottom:40px}
@@ -36,8 +37,8 @@
 <body>
 
 <div class="header">
-  <img src="logo.png" alt="HOK Cup Crystal Clear Quality">
-  <p>Katalog Produk - Data tersimpan di aplikasi, tanpa spreadsheet</p>
+  <img src="logo-512.png" alt="HOK Cup Crystal Clear Quality">
+  <p>Katalog Produk - Tanpa Spreadsheet</p>
 </div>
 
 <div class="card">
@@ -73,7 +74,6 @@ let produk = JSON.parse(localStorage.getItem('hokcup_produk_v2') || '[]');
 let fotoBase64 = '';
 let editId = null;
 let kategoriAktif = 'Semua';
-
 document.getElementById('foto').addEventListener('change', function(e){
   let file = e.target.files[0];
   if(!file) return;
@@ -81,9 +81,7 @@ document.getElementById('foto').addEventListener('change', function(e){
   reader.onload = function(ev){ fotoBase64 = ev.target.result; };
   reader.readAsDataURL(file);
 });
-
 function simpan(){ localStorage.setItem('hokcup_produk_v2', JSON.stringify(produk)); }
-
 function simpanProduk(){
   let nama = document.getElementById('nama').value.trim();
   let harga = document.getElementById('harga').value.trim();
@@ -98,66 +96,16 @@ function simpanProduk(){
     document.getElementById('btnSimpan').innerText = '+ Simpan Produk';
     document.getElementById('btnBatal').style.display = 'none';
   } else {
-    produk.unshift({ id: Date.now(), nama, harga: harga || 0, kategori, foto: fotoBase64 || 'logo.png' });
+    produk.unshift({ id: Date.now(), nama, harga: harga || 0, kategori, foto: fotoBase64 || 'logo-512.png' });
   }
   simpan();
-  document.getElementById('nama').value='';
-  document.getElementById('harga').value='';
-  document.getElementById('foto').value='';
-  fotoBase64='';
-  tampil();
+  document.getElementById('nama').value=''; document.getElementById('harga').value=''; document.getElementById('foto').value=''; fotoBase64=''; tampil();
 }
-function batalEdit(){
-  editId = null;
-  document.getElementById('nama').value='';
-  document.getElementById('harga').value='';
-  document.getElementById('foto').value='';
-  document.getElementById('formTitle').innerText = 'Tambah Produk Baru';
-  document.getElementById('btnSimpan').innerText = '+ Simpan Produk';
-  document.getElementById('btnBatal').style.display = 'none';
-}
-function editProduk(id){
-  let p = produk.find(x => x.id === id);
-  editId = id;
-  document.getElementById('nama').value = p.nama;
-  document.getElementById('harga').value = p.harga;
-  document.getElementById('kategori').value = p.kategori;
-  document.getElementById('formTitle').innerText = 'Edit Produk: ' + p.nama;
-  document.getElementById('btnSimpan').innerText = 'Simpan Perubahan';
-  document.getElementById('btnBatal').style.display = 'block';
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-function hapus(id){
-  if(!confirm('Hapus produk ini?')) return;
-  produk = produk.filter(p => p.id !== id);
-  simpan(); tampil();
-}
-function setKategori(k, el){
-  kategoriAktif = k;
-  document.querySelectorAll('.filter button').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  tampil();
-}
-function tampil(){
-  let keyword = document.getElementById('cari').value.toLowerCase();
-  let filtered = produk.filter(p => p.nama.toLowerCase().includes(keyword) && (kategoriAktif === 'Semua' || p.kategori === kategoriAktif));
-  let list = document.getElementById('list');
-  document.getElementById('kosong').style.display = filtered.length ? 'none' : 'block';
-  list.innerHTML = filtered.map(p => `
-    <div class="item">
-      <img src="${p.foto}">
-      <div class="info">
-        <b>${p.nama}</b>
-        <span class="badge">${p.kategori}</span>
-        <span>Rp ${Number(p.harga).toLocaleString('id-ID')}</span>
-        <div class="row">
-          <button class="edit" onclick="editProduk(${p.id})">Edit</button>
-          <button class="del" onclick="hapus(${p.id})">Hapus</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
+function batalEdit(){ editId = null; document.getElementById('nama').value=''; document.getElementById('harga').value=''; document.getElementById('foto').value=''; document.getElementById('formTitle').innerText = 'Tambah Produk Baru'; document.getElementById('btnSimpan').innerText = '+ Simpan Produk'; document.getElementById('btnBatal').style.display = 'none'; }
+function editProduk(id){ let p = produk.find(x => x.id === id); editId = id; document.getElementById('nama').value = p.nama; document.getElementById('harga').value = p.harga; document.getElementById('kategori').value = p.kategori; document.getElementById('formTitle').innerText = 'Edit Produk: ' + p.nama; document.getElementById('btnSimpan').innerText = 'Simpan Perubahan'; document.getElementById('btnBatal').style.display = 'block'; window.scrollTo({top:0, behavior:'smooth'}); }
+function hapus(id){ if(!confirm('Hapus produk ini?')) return; produk = produk.filter(p => p.id !== id); simpan(); tampil(); }
+function setKategori(k, el){ kategoriAktif = k; document.querySelectorAll('.filter button').forEach(b => b.classList.remove('active')); el.classList.add('active'); tampil(); }
+function tampil(){ let keyword = document.getElementById('cari').value.toLowerCase(); let filtered = produk.filter(p => p.nama.toLowerCase().includes(keyword) && (kategoriAktif === 'Semua' || p.kategori === kategoriAktif)); let list = document.getElementById('list'); document.getElementById('kosong').style.display = filtered.length ? 'none' : 'block'; list.innerHTML = filtered.map(p => `<div class="item"><img src="${p.foto}"><div class="info"><b>${p.nama}</b><span class="badge">${p.kategori}</span><span>Rp ${Number(p.harga).toLocaleString('id-ID')}</span><div class="row"><button class="edit" onclick="editProduk(${p.id})">Edit</button><button class="del" onclick="hapus(${p.id})">Hapus</button></div></div></div>`).join(''); }
 tampil();
 </script>
 </body>
